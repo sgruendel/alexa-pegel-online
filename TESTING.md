@@ -1,6 +1,6 @@
 # Testing Pegel Online
 
-Run `mise install` from the repository root to install Node 24, matching the Lambda runtime in `ask-resources.json`.
+Run `mise install` from the repository root to install Node 26, matching the Lambda runtime in `ask-resources.json`.
 Run the commands below from `lambda/` after `npm ci`.
 
 | Command | Scope | External access |
@@ -23,7 +23,7 @@ function coverage and 85% branch coverage. Reports are written to `lambda/covera
 Model-generation and deployment scripts are excluded from runtime coverage; the checked-in interaction model and station
 variant mappings are checked for consistency by a dedicated test.
 
-GitHub Actions runs lint and the offline suite on Node 24 in both UTC and Europe/Berlin.
+GitHub Actions runs lint and the offline suite on Node 26 in both UTC and Europe/Berlin.
 This checks that formatting German measurement times is independent of the Lambda host timezone. The API contract
 workflow runs separately, weekly or on demand, so an upstream outage does not fail ordinary PR tests.
 
