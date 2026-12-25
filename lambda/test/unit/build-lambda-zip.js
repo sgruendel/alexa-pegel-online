@@ -5,7 +5,7 @@ import { dirname, join, relative } from 'node:path';
 
 import { buildLambdaZip, run, runtimeFiles } from '../../scripts/build-lambda-zip.js';
 
-const RUNTIME_FILES = ['index.js', 'package-lock.json', 'package.json', 'stations.json'];
+const RUNTIME_FILES = ['index.js', 'package-lock.json', 'package.json', 'stationVariants.json'];
 
 function writeFile(path, content = '') {
     mkdirSync(dirname(path), { recursive: true });
@@ -21,7 +21,7 @@ function listFiles(directory) {
 }
 
 describe('Lambda zip build', function () {
-    it('packages runtime modules, manifests, and JSON data but no dev-only files', function () {
+    it('packages only runtime modules, package manifests, and stationVariants.json', function () {
         expect(
             runtimeFiles([
                 'index.js',
@@ -31,7 +31,9 @@ describe('Lambda zip build', function () {
                 'package-lock.json',
                 'jsconfig.json',
                 'output.json',
-                'stations.json',
+                'stationVariants.json',
+                'event.json',
+                '.env',
                 'README.md',
             ]),
         ).to.deep.equal([
@@ -39,7 +41,7 @@ describe('Lambda zip build', function () {
             'index.js',
             'package-lock.json',
             'package.json',
-            'stations.json',
+            'stationVariants.json',
         ]);
     });
 
@@ -52,7 +54,7 @@ describe('Lambda zip build', function () {
             fixtureDirectory = mkdtempSync(join(tmpdir(), 'pegel-online-zip-test-'));
             lambdaDirectory = join(fixtureDirectory, 'lambda');
             zipFile = join(fixtureDirectory, 'out', 'lambda.zip');
-            for (const file of [...RUNTIME_FILES, 'eslint.config.js', 'jsconfig.json', 'output.json', 'README.md']) {
+            for (const file of [...RUNTIME_FILES, 'eslint.config.js', 'jsconfig.json', 'output.json', 'event.json', 'README.md']) {
                 writeFile(join(lambdaDirectory, file), file);
             }
             writeFile(join(lambdaDirectory, '.npmrc'), 'save-exact=true\n');
